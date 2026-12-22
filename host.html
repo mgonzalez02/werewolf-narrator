@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="host.title">Host a Game | Werewolf Narrator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="container">
+        <a class="brand" href="index.html"><span class="brand-moon"></span><span data-i18n="brand">Werewolf Narrator</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="rules.html" data-i18n="nav.rules">Rules &amp; Roles</a></li>
+          <li><a href="host.html" aria-current="page" data-i18n="nav.host">Host a Game</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ================= SETUP ================= -->
+    <div id="setup-view">
+      <header class="hero small">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <span class="eyebrow" data-i18n="host.eyebrow">Host a Game</span>
+          <h1 data-i18n="host.h1">Prepare the Village</h1>
+          <p class="tagline" data-i18n="host.tagline">Choose your roles, set the length of the game, and decide how long each phase lasts.</p>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="setup-layout">
+          <div>
+            <!-- Game style -->
+            <div class="panel setup-section">
+              <h2 data-i18n="host.styleTitle">1. Game Style</h2>
+              <div class="mode-toggle">
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="classic" checked />
+                  <div class="mode-box">
+                    <strong data-i18n="host.classicTitle">🌘 Classic</strong>
+                    <span data-i18n="host.classicText">Several nights and days. Players are eliminated until one side wins.</span>
+                  </div>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="onenight" />
+                  <div class="mode-box">
+                    <strong data-i18n="host.oneNightTitle">🌕 One Night</strong>
+                    <span data-i18n="host.oneNightText">One night of role swapping, then one final vote. About 10 minutes.</span>
+                  </div>
+                </label>
+              </div>
+
+              <div id="nights-field" class="field-row">
+                <div class="field">
+                  <label for="nights" data-i18n="host.nights">Number of nights</label>
+                  <input type="number" id="nights" min="1" max="20" value="3" />
+                </div>
+                <div class="field">
+                  <span class="label">&nbsp;</span>
+                  <label class="check"><input type="checkbox" id="until-win" checked /> <span data-i18n="host.untilWin">Play until a team wins</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roles -->
+            <div class="panel setup-section">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem">
+                <h2 style="margin: 0" data-i18n="host.rolesTitle">2. Roles</h2>
+                <div style="display: flex; gap: 0.5rem; align-items: center">
+                  <label for="suggest-count" class="muted" style="font-size: 0.95rem" data-i18n="host.players">Players</label>
+                  <input type="number" id="suggest-count" min="3" max="30" value="8" style="width: 5rem" />
+                  <button class="btn small" id="suggest-btn" type="button" data-i18n="host.suggest">Suggest roles</button>
+                  <button class="btn small ghost" id="clear-btn" type="button" data-i18n="host.clear">Clear</button>
+                </div>
+              </div>
+              <p class="muted" id="roles-hint" style="font-size: 1rem"></p>
+              <div class="role-pickers" id="role-pickers"></div>
+            </div>
+
+            <!-- Timing -->
+            <div class="panel setup-section">
+              <h2 data-i18n="host.timeTitle">3. Time Limits</h2>
+              <div class="field-row">
+                <div class="field">
+                  <label for="action-seconds" data-i18n="host.actionSeconds">Night action time (seconds per role)</label>
+                  <input type="number" id="action-seconds" min="0" max="300" value="15" />
+                  <small class="muted" data-i18n="host.actionHint">Set to 0 to advance by hand.</small>
+                </div>
+                <div class="field">
+                  <label for="pause-seconds" data-i18n="host.pauseSeconds">Pause between roles (seconds)</label>
+                  <input type="number" id="pause-seconds" min="0" max="30" value="3" />
+                </div>
+                <div class="field">
+                  <label for="discussion-minutes" data-i18n="host.discussionMinutes">Day discussion (minutes)</label>
+                  <input type="number" id="discussion-minutes" min="0" max="60" step="0.5" value="5" />
+                </div>
+                <div class="field">
+                  <label for="vote-seconds" data-i18n="host.voteSeconds">Voting time (seconds)</label>
+                  <input type="number" id="vote-seconds" min="0" max="600" value="60" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Narrator -->
+            <div class="panel setup-section">
+              <h2 data-i18n="host.narratorTitle">4. Narrator</h2>
+              <p class="muted" style="font-size: 1rem" data-i18n="host.langNote">
+                The narrator speaks the language chosen with the <strong>EN / ES</strong> switch at the top of the page.
+              </p>
+              <div class="field">
+                <span class="label" data-i18n="host.voiceSource">Narrator voice</span>
+                <div class="mode-toggle" style="margin-bottom: 0">
+                  <label class="mode-option">
+                    <input type="radio" name="voice-source" value="clips" checked />
+                    <div class="mode-box">
+                      <strong data-i18n="host.clipsTitle">🎙️ Recorded narrator</strong>
+                      <span data-i18n="host.clipsText">Pre-recorded voice clips. Works without an internet connection.</span>
+                    </div>
+                  </label>
+                  <label class="mode-option">
+                    <input type="radio" name="voice-source" value="tts" />
+                    <div class="mode-box">
+                      <strong data-i18n="host.ttsTitle">🗣️ Device voice</strong>
+                      <span data-i18n="host.ttsText">Your browser's text-to-speech, with adjustable voice, speed and pitch.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="sample-line" data-i18n="host.sampleLine">Audition line</label>
+                <select id="sample-line"></select>
+              </div>
+              <div class="btn-row" style="justify-content: flex-start; margin-bottom: 1.2rem">
+                <button class="btn small" id="test-voice" type="button" data-i18n="host.testVoice">🔊 Test voice</button>
+              </div>
+              <div id="tts-options">
+                <div class="field">
+                  <label for="voice" data-i18n="host.voice">Voice</label>
+                  <select id="voice"></select>
+                  <small class="muted" id="voice-hint"></small>
+                  <label class="check" style="font: inherit; font-size: 1rem; text-transform: none; letter-spacing: normal; color: var(--text)"><input type="checkbox" id="all-languages" /> <span data-i18n="host.allLanguages">Show voices in other languages</span></label>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="rate"><span data-i18n="host.rate">Speaking speed:</span> <span id="rate-value">0.9</span>×</label>
+                    <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="0.9" />
+                  </div>
+                  <div class="field">
+                    <label for="pitch"><span data-i18n="host.pitch">Pitch:</span> <span id="pitch-value">0.85</span></label>
+                    <input type="range" id="pitch" min="0.1" max="1.6" step="0.05" value="0.85" />
+                  </div>
+                </div>
+                <div class="btn-row" style="justify-content: flex-start; margin-bottom: 1.2rem">
+                  <button class="btn small ghost" id="next-voice" type="button" data-i18n="host.nextVoice">Next voice ⏭</button>
+                  <button class="btn small ghost" id="reset-voice" type="button" data-i18n="host.resetVoice">Reset speed &amp; pitch</button>
+                </div>
+                <details class="muted" style="margin-bottom: 1rem; font-size: 1rem">
+                  <summary style="cursor: pointer" data-i18n="host.betterVoices">How do I get better voices?</summary>
+                  <p style="margin-top: 0.6rem" data-i18n="host.betterVoicesText">
+                    This list shows the voices installed on this device. On a Mac, open
+                    <strong>System Settings → Accessibility → Spoken Content → System Voice → Manage Voices…</strong> and
+                    download an <em>Enhanced</em> or <em>Premium</em> voice. On Windows, use
+                    <strong>Settings → Time &amp; language → Speech → Add voices</strong>. Restart your browser afterwards.
+                    Edge and Chrome also offer online "Natural" or "Google" voices. Those need an internet connection.
+                  </p>
+                </details>
+              </div>
+              <div class="field-row">
+                <label class="check"><input type="checkbox" id="narrate" checked /> <span data-i18n="host.narrate">Read the script aloud</span></label>
+                <label class="check"><input type="checkbox" id="chime" checked /> <span data-i18n="host.chime">Chime when a timer ends</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <aside class="panel setup-summary">
+            <span class="eyebrow" data-i18n="host.yourVillage">Your Village</span>
+            <div class="summary-count"><span id="player-count">0</span> <small style="font-size: 1rem" data-i18n="host.playersLower">players</small></div>
+            <div class="muted" id="card-count" style="font-size: 0.95rem"></div>
+            <div class="balance" title="Team balance" data-i18n-attr="title:host.teamBalance" id="balance"></div>
+            <div class="muted" style="font-size: 0.85rem" id="balance-label"></div>
+            <ul class="summary-list" id="summary-list"></ul>
+            <ul class="warnings" id="warnings"></ul>
+            <button class="btn" id="start-btn" type="button" style="width: 100%" data-i18n="host.begin">Begin the Night</button>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= GAME ================= -->
+    <div id="game-view" class="hidden">
+      <main class="container">
+        <section class="game-layout">
+          <div>
+            <div class="panel stage night" id="stage">
+              <div class="phase-label" id="phase-label">Night 1</div>
+              <div class="step-icon" id="step-icon" aria-hidden="true">🌙</div>
+              <h2 class="step-title" id="step-title">Night falls</h2>
+              <p class="step-text" id="step-text" aria-live="polite"></p>
+
+              <div class="timer hidden" id="timer">
+                <svg viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="track" cx="80" cy="80" r="70" />
+                  <circle class="progress" id="timer-progress" cx="80" cy="80" r="70" />
+                </svg>
+                <div class="timer-value" id="timer-value">0</div>
+              </div>
+
+              <div class="hold-actions" id="hold-actions"></div>
+
+              <div class="controls">
+                <button class="btn small ghost" id="back-btn" type="button">⏮ Back</button>
+                <button class="btn small" id="pause-btn" type="button">⏸ Pause</button>
+                <button class="btn small ghost" id="skip-btn" type="button">Skip ⏭</button>
+                <button class="btn small ghost" id="replay-btn" type="button">🔁 Repeat</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <div class="panel">
+              <span class="eyebrow" id="script-heading">Tonight's script</span>
+              <ol class="script-list" id="script-list"></ol>
+            </div>
+            <div class="panel notes">
+              <span class="eyebrow" id="notes-heading">Moderator notes</span>
+              <textarea id="notes" placeholder="Track attacks, protections, potions used, lovers, eliminations…"></textarea>
+            </div>
+            <div class="panel">
+              <span class="eyebrow" id="inplay-heading">In play</span>
+              <ul class="summary-list" id="game-roles" style="margin: 0.4rem 0 1rem"></ul>
+              <button class="btn small ghost" id="end-btn" type="button" style="width: 100%">End game</button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="container"><span data-i18n="brand">Werewolf Narrator</span> &middot; <span id="year"></span> &middot; <span data-i18n="footer.tagline">Play responsibly. Trust no one.</span></div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/narration.js"></script>
+    <script src="js/host.js"></script>
+  </body>
+</html>
