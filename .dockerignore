@@ -1,0 +1,11 @@
+# Keep the build context to what the image copies.
+.git
+.gitignore
+.vscode
+.dockerignore
+Dockerfile
+compose.yaml
+docs
+tools
+*.md
+audio/*/clips.csv

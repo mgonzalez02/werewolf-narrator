@@ -1,0 +1,11 @@
+# docker compose up -d --build   then open http://localhost:8080
+services:
+  web:
+    build: .
+    image: werewolf-narrator
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
