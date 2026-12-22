@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="rules.title">Rules &amp; Roles | Werewolf Narrator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="container">
+        <a class="brand" href="index.html"><span class="brand-moon"></span><span data-i18n="brand">Werewolf Narrator</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="rules.html" aria-current="page" data-i18n="nav.rules">Rules &amp; Roles</a></li>
+          <li><a href="host.html" data-i18n="nav.host">Host a Game</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero small">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="eyebrow" data-i18n="rules.eyebrow">The Rules</span>
+        <h1 data-i18n="rules.h1">How to Play Werewolf</h1>
+        <p class="tagline" data-i18n="rules.tagline">Learn how night and day work, how each side wins, and what every role can do.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="rules-layout">
+        <aside class="toc">
+          <a href="#overview" data-i18n="rules.overviewTitle">Overview</a>
+          <a href="#setup" data-i18n="rules.setupTitle">Setup</a>
+          <a href="#round" data-i18n="rules.roundTitle">Night &amp; Day</a>
+          <a href="#winning" data-i18n="rules.winningTitle">Winning</a>
+          <a href="#onenight" data-i18n="rules.oneNightTitle">One Night Variant</a>
+          <a href="#tips" data-i18n="rules.tocTips">Tips</a>
+          <a href="#roles" data-i18n="rules.rolesTitle">All Roles</a>
+        </aside>
+
+        <div class="rules-body">
+          <div class="panel" id="overview">
+            <h2 data-i18n="rules.overviewTitle">Overview</h2>
+            <p data-i18n="rules.overview1">
+              A quiet village has a problem: some of its people are werewolves. Each player secretly receives a role
+              that belongs to one of two sides:
+            </p>
+            <ul>
+              <li data-i18n="rules.overviewVillage"><strong style="color: var(--village)">The Village</strong> wants to find and eliminate every werewolf.</li>
+              <li data-i18n="rules.overviewWolves"><strong style="color: var(--blood)">The Werewolves</strong> want to eat their way to control of the village.</li>
+            </ul>
+            <p data-i18n="rules.overview2">
+              A few <strong style="color: var(--neutral)">Neutral</strong> roles, such as the Tanner, have their own
+              win condition. Nobody knows anyone else's role, so the game is about bluffing, deduction, and persuasion.
+            </p>
+          </div>
+
+          <div class="panel" id="setup">
+            <h2 data-i18n="rules.setupTitle">Setup</h2>
+            <ol>
+              <li data-i18n="rules.setup1">Gather <strong>5 to 20 players</strong> in a circle. Use one card or slip of paper per role.</li>
+              <li data-i18n="rules.setup2">
+                Choose the roles. A good rule of thumb is <strong>one werewolf for every 4 to 5 players</strong>, plus
+                a Seer and maybe a Doctor. The Host page suggests a balanced mix for you.
+              </li>
+              <li data-i18n="rules.setup3">Shuffle and deal one card face down to each player. Everyone looks at their own card in secret.</li>
+              <li data-i18n="rules.setup4">
+                Choose a <strong>moderator</strong> who keeps their eyes open to see night actions and give answers
+                (such as the Seer's result). The narrator on this site reads the script and keeps time, so the
+                moderator only needs to watch and point.
+              </li>
+            </ol>
+          </div>
+
+          <div class="panel" id="round">
+            <h2 data-i18n="rules.roundTitle">Night &amp; Day</h2>
+            <div class="phase">
+              <div class="night">
+                <h3 data-i18n="rules.nightTitle">🌙 Night</h3>
+                <p data-i18n="rules.nightIntro">Everyone closes their eyes. The narrator calls the roles one at a time:</p>
+                <ol>
+                  <li data-i18n="rules.night1">The role is told to <em>open its eyes</em>.</li>
+                  <li data-i18n="rules.night2">It silently performs its action by pointing or nodding.</li>
+                  <li data-i18n="rules.night3">It is told to <em>close its eyes</em>, and the next role wakes.</li>
+                </ol>
+                <p class="muted" data-i18n="rules.nightNote">Some roles only wake on the first night, such as Cupid, the Masons, and the Minion.</p>
+              </div>
+              <div class="day">
+                <h3 data-i18n="rules.dayTitle">☀️ Day</h3>
+                <ol>
+                  <li data-i18n="rules.day1">Everyone opens their eyes. The moderator reveals who was attacked in the night, if anyone.</li>
+                  <li data-i18n="rules.day2">The village discusses until the timer runs out. Claim roles, accuse, defend, lie.</li>
+                  <li data-i18n="rules.day3">Everyone votes. The player with the most votes is eliminated and reveals their card.</li>
+                  <li data-i18n="rules.day4">Eliminated players stay silent for the rest of the game.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="winning">
+            <h2 data-i18n="rules.winningTitle">Winning</h2>
+            <ul>
+              <li data-i18n="rules.winVillage"><strong style="color: var(--village)">Village wins</strong> when every werewolf has been eliminated.</li>
+              <li data-i18n="rules.winWolves">
+                <strong style="color: var(--blood)">Werewolves win</strong> when the number of living werewolves is
+                equal to or greater than the number of other living players.
+              </li>
+              <li data-i18n="rules.winTanner"><strong style="color: var(--neutral)">Tanner wins</strong> if the village votes them out.</li>
+              <li data-i18n="rules.winLovers">
+                <strong>Lovers</strong> (from Cupid) on opposite teams win only if they are the last two players
+                alive.
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel" id="onenight">
+            <h2 data-i18n="rules.oneNightTitle">One Night Variant</h2>
+            <p data-i18n="rules.oneNightIntro">A fast version where the whole game is a single night followed by a single vote.</p>
+            <ul>
+              <li data-i18n="rules.oneNight1">Deal <strong>three more cards than there are players</strong>. Put the three extra cards face down in the center.</li>
+              <li data-i18n="rules.oneNight2">
+                Roles like the Robber, Troublemaker, and Drunk <strong>swap cards</strong> during the night, so you may
+                not be what you started as. <strong>Your final card is your true role.</strong>
+              </li>
+              <li data-i18n="rules.oneNight3">
+                After a timed discussion, everyone points at someone on the count of three. The player with the most
+                votes is eliminated. If nobody gets more than one vote, nobody is eliminated.
+              </li>
+              <li data-i18n="rules.oneNight4">
+                The village wins if at least one werewolf is eliminated. If there are no werewolves among the players
+                (all in the center), the village wins only if nobody is eliminated.
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel" id="tips">
+            <h2 data-i18n="rules.tipsTitle">Tips for a Great Game</h2>
+            <ul>
+              <li data-i18n="rules.tip1">Keep the room quiet at night. Tapping on the table or humming covers small noises.</li>
+              <li data-i18n="rules.tip2">Have players extend a fist in front of them so the moderator can tap shoulders or thumbs without fumbling.</li>
+              <li data-i18n="rules.tip3">Turn up the device volume and place it in the middle of the circle.</li>
+              <li data-i18n="rules.tip4">Werewolves: agree on a victim with pointing and nods, never whispers.</li>
+              <li data-i18n="rules.tip5">Village: the quietest player is not always innocent.</li>
+            </ul>
+          </div>
+
+          <div id="roles">
+            <h2 style="margin-top: 1rem" data-i18n="rules.rolesTitle">All Roles</h2>
+            <div class="filters" role="group" aria-label="Filter roles" data-i18n-attr="aria-label:rules.filterLabel">
+              <button class="chip active" data-filter="all" data-i18n="rules.filterAll">All</button>
+              <button class="chip" data-filter="village" data-i18n="team.village">Village</button>
+              <button class="chip" data-filter="werewolf" data-i18n="team.werewolf">Werewolves</button>
+              <button class="chip" data-filter="neutral" data-i18n="team.neutral">Neutral</button>
+              <button class="chip" data-filter="classic" data-i18n="mode.classic">Classic</button>
+              <button class="chip" data-filter="onenight" data-i18n="mode.onenight">One Night</button>
+            </div>
+            <div class="role-grid" id="role-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container"><span data-i18n="brand">Werewolf Narrator</span> &middot; <span id="year"></span> &middot; <span data-i18n="footer.tagline">Play responsibly. Trust no one.</span></div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/roles.js"></script>
+    <script>
+      (function () {
+        const grid = document.getElementById("role-grid");
+        let filter = "all";
+
+        function wakeBadge(role) {
+          if (!role.wake) return `<span class="badge">${t("badge.sleeps")}</span>`;
+          const parts = [];
+          if (role.wake.classic) {
+            parts.push(role.wake.classic.nights === "first" ? t("badge.wakesFirst") : t("badge.wakesEvery"));
+          } else if (role.wake.onenight) {
+            parts.push(t("badge.wakesNight"));
+          }
+          return parts.map((p) => `<span class="badge">${p}</span>`).join("");
+        }
+
+        function applyFilter() {
+          document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === filter));
+          grid.querySelectorAll(".role-card").forEach((card) => {
+            const show = filter === "all" || card.dataset.team === filter || card.dataset.modes.split(" ").includes(filter);
+            card.classList.toggle("hidden", !show);
+          });
+        }
+
+        function render() {
+          const lang = getSiteLang();
+          grid.innerHTML = ROLES.map((role) => {
+            return `
+              <article class="role-card" data-team="${role.team}" data-modes="${role.modes.join(" ")}" style="--team-color:${TEAMS[role.team].color}">
+                <div class="role-head">
+                  <div class="role-icon" aria-hidden="true">${role.icon}</div>
+                  <div>
+                    <h3>${roleName(role, lang, false)}</h3>
+                    <span class="team-tag">${t("team." + role.team)}</span>
+                  </div>
+                </div>
+                <p><em>${roleText(role, "short", lang)}</em></p>
+                <p>${roleText(role, "description", lang)}</p>
+                <div class="badges">
+                  ${role.modes.map((m) => `<span class="badge">${t("mode." + m)}</span>`).join("")}
+                  ${wakeBadge(role)}
+                </div>
+              </article>`;
+          }).join("");
+          applyFilter();
+        }
+
+        document.querySelectorAll(".chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            filter = chip.dataset.filter;
+            applyFilter();
+          });
+        });
+
+        document.addEventListener("sitelangchange", render);
+        render();
+      })();
+    </script>
+  </body>
+</html>

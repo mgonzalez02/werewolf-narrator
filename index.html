@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="home.title">Werewolf Narrator | Host a Game of Werewolf</title>
+    <meta name="description" data-i18n-attr="content:home.metaDescription" content="Learn the rules of Werewolf and let an automated narrator guide your group through every night." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="container">
+        <a class="brand" href="index.html"><span class="brand-moon"></span><span data-i18n="brand">Werewolf Narrator</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="rules.html" data-i18n="nav.rules">Rules &amp; Roles</a></li>
+          <li><a href="host.html" data-i18n="nav.host">Host a Game</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="eyebrow" data-i18n="home.eyebrow">A social deduction party game</span>
+        <h1 data-i18n="home.h1">The Village Sleeps.<br />The Wolves Do Not.</h1>
+        <p class="tagline" data-i18n="home.tagline">
+          Gather your friends, deal the roles, and let the narrator lead you through the night. Nobody has to sit out
+          as the moderator.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="host.html" data-i18n="home.hostBtn">Host a Game</a>
+          <a class="btn ghost" href="rules.html" data-i18n="home.rulesBtn">Learn the Rules</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="container">
+          <div class="divider">✦</div>
+          <h2 class="center" data-i18n="home.howTitle">How it works</h2>
+          <p class="center muted" style="max-width: 640px; margin: 0 auto 2.4rem" data-i18n="home.howText">
+            Werewolf is played with 5 to 20 people in the same room. Everyone gets a secret role. Each night the
+            werewolves strike. Each day the village argues, accuses, and votes.
+          </p>
+          <div class="grid three">
+            <div class="panel feature">
+              <div class="icon">📜</div>
+              <h3 data-i18n="home.step1Title">1. Learn the roles</h3>
+              <p class="muted" data-i18n="home.step1Text">Read the rules and browse every role, from the humble Villager to the scheming Minion.</p>
+            </div>
+            <div class="panel feature">
+              <div class="icon">🃏</div>
+              <h3 data-i18n="home.step2Title">2. Build your village</h3>
+              <p class="muted" data-i18n="home.step2Text">
+                Pick how many of each role to play, choose one night or many, and set the time limit for each phase.
+              </p>
+            </div>
+            <div class="panel feature">
+              <div class="icon">🌒</div>
+              <h3 data-i18n="home.step3Title">3. Let the narrator speak</h3>
+              <p class="muted" data-i18n="home.step3Text">
+                The narrator tells each role when to open and close their eyes, keeps the timers, and runs the day.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="panel" style="display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center">
+            <div>
+              <span class="eyebrow" data-i18n="home.twoWaysEyebrow">Two ways to play</span>
+              <h2 data-i18n="home.twoWaysTitle">Classic or One Night</h2>
+              <p class="muted" data-i18n="home.twoWaysText">
+                In <strong>Classic</strong>, the game cycles through night and day until one side wins, with players
+                eliminated along the way. In <strong>One Night</strong>, there is a single chaotic night of swapped
+                roles, then one vote decides everything.
+              </p>
+            </div>
+            <div class="btn-row">
+              <a class="btn" href="host.html" data-i18n="home.startSetup">Start Setup</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container"><span data-i18n="brand">Werewolf Narrator</span> &middot; <span id="year"></span> &middot; <span data-i18n="footer.tagline">Play responsibly. Trust no one.</span></div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/common.js"></script>
+  </body>
+</html>

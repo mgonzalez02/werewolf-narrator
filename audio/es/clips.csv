@@ -1,0 +1,48 @@
+file,used_in,text
+welcome.mp3,both,"Bienvenidos a la aldea. Todos, miren su carta en secreto y luego colóquenla boca abajo frente a ustedes."
+night-falls-first.mp3,both,"Cae la noche sobre la aldea. Todos, cierren los ojos y extiendan el puño cerrado frente a ustedes."
+night-falls-again.mp3,classic,"La noche cae una vez más. Todos, cierren los ojos."
+werewolf-open-classic.mp3,classic,"Hombres lobo, abran los ojos y reconozcan a su manada. En silencio, pónganse de acuerdo en un jugador para atacar esta noche y señalen a su víctima."
+werewolf-open-onenight.mp3,onenight,"Hombres lobo, despierten y busquen a los otros hombres lobo. Si eres el único hombre lobo, puedes mirar una carta del centro."
+werewolf-close.mp3,both,"Hombres lobo, cierren los ojos."
+minion-open.mp3,both,"Hombres lobo, mantengan los ojos cerrados y levanten el pulgar para que el Secuaz pueda verlos. Secuaz, abre los ojos y mira quiénes son los hombres lobo."
+minion-close.mp3,both,"Hombres lobo, bajen el pulgar. Secuaz, cierra los ojos."
+mason-open.mp3,both,"Masones, abran los ojos y búsquense entre ustedes."
+mason-close.mp3,both,"Masones, cierren los ojos."
+seer-open-classic.mp3,classic,"Vidente, abre los ojos. Señala a un jugador cuya verdadera naturaleza quieras conocer. El moderador te mostrará el pulgar hacia arriba si es hombre lobo, o hacia abajo si no lo es."
+seer-open-onenight.mp3,onenight,"Vidente, despierta. Puedes mirar la carta de otro jugador, o dos de las cartas del centro."
+seer-close.mp3,both,"Vidente, cierra los ojos."
+doctor-open.mp3,classic,"Doctor, abre los ojos. Señala a un jugador que quieras proteger esta noche."
+doctor-close.mp3,classic,"Doctor, cierra los ojos."
+bodyguard-open.mp3,classic,"Guardaespaldas, abre los ojos. Señala a un jugador para protegerlo esta noche. No puedes elegir al mismo jugador que anoche."
+bodyguard-close.mp3,classic,"Guardaespaldas, cierra los ojos."
+witch-open.mp3,classic,"Bruja, abre los ojos. El moderador te mostrará a quién atacaron los hombres lobo. Puedes usar tu poción de curación para salvarlo, o tu poción de veneno para eliminar a alguien. Cada poción solo se puede usar una vez por partida."
+witch-close.mp3,classic,"Bruja, cierra los ojos."
+cupid-open.mp3,classic,"Cupido, abre los ojos. Señala a dos jugadores que se enamorarán. Si uno de ellos muere, el otro morirá de tristeza."
+cupid-close.mp3,classic,"Cupido, cierra los ojos."
+lovers-open.mp3,classic,"Moderador, toca el hombro de los dos enamorados. Enamorados, abran los ojos y mírense."
+lovers-close.mp3,classic,"Enamorados, cierren los ojos."
+robber-open.mp3,onenight,"Ladrón, despierta. Puedes intercambiar tu carta con la de otro jugador y luego mirar tu nueva carta."
+robber-close.mp3,onenight,"Ladrón, cierra los ojos."
+troublemaker-open.mp3,onenight,"Alborotador, despierta. Puedes intercambiar las cartas de otros dos jugadores, sin mirarlas."
+troublemaker-close.mp3,onenight,"Alborotador, cierra los ojos."
+drunk-open.mp3,onenight,"Borracho, despierta e intercambia tu carta por una carta del centro, sin mirarla."
+drunk-close.mp3,onenight,"Borracho, cierra los ojos."
+insomniac-open.mp3,onenight,"Insomne, despierta y mira tu carta."
+insomniac-close.mp3,onenight,"Insomne, cierra los ojos."
+dawn.mp3,classic,"El sol sale sobre la aldea. Todos, abran los ojos."
+discussion-start.mp3,classic,La aldea puede comenzar a debatir.
+discussion-end.mp3,classic,Se acabó el tiempo. El debate ha terminado.
+vote-start.mp3,classic,Es hora de votar. Elijan a quien crean que es un hombre lobo.
+vote-end.mp3,classic,La votación ha terminado.
+final-night.mp3,classic,"Esa fue la última noche. Todos, revelen sus cartas."
+wake-up.mp3,onenight,"¡Todos, despierten!"
+onenight-discussion-start.mp3,onenight,Encuentren a los hombres lobo. Debatan entre ustedes.
+time-up.mp3,onenight,Se acabó el tiempo.
+onenight-vote.mp3,onenight,"A la cuenta de tres, todos señalen al jugador que quieren eliminar. Uno. Dos. Tres. ¡Señalen!"
+one-minute.mp3,both,Queda un minuto.
+ten-seconds.mp3,both,Diez segundos.
+win-village.mp3,both,Los hombres lobo han sido expulsados de la aldea. ¡Gana la aldea!
+win-werewolves.mp3,both,La última luz se apaga. Los hombres lobo se han apoderado de la aldea. ¡Ganan los hombres lobo!
+win-tanner.mp3,both,El Curtidor consiguió exactamente lo que quería. ¡Gana el Curtidor!
+win-lovers.mp3,classic,El amor lo conquista todo. ¡Ganan los enamorados!
