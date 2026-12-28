@@ -459,6 +459,7 @@
   clipPlayer.preload = "auto";
   const missingClips = new Set();
   let finishClip = null; // settles the clip that is currently playing
+  let clipWaiting = false; // the current clip is still downloading
 
   /**
    * Play one narration clip in the current language. Resolves "ended" when it
@@ -466,9 +467,97 @@
    * (missing file or blocked by the browser), so the caller can fall back to
    * the device voice. While the game is paused the clip waits to start.
    */
+  /* Preloaded clips: url -> object URL of the downloaded file (or null if the
+     download failed), plus the downloads still in flight. */
+  const clipBlobs = new Map();
+  const clipDownloads = new Map();
+
+  function clipUrl(id) {
+    return `audio/${lang()}/${id}.mp3`;
+  }
+
+  function downloadClip(url) {
+    if (clipBlobs.has(url)) return Promise.resolve(clipBlobs.get(url));
+    if (!clipDownloads.has(url)) {
+      const job = fetch(url)
+        .then((res) => {
+          if (res.status === 404) missingClips.add(url);
+          if (!res.ok) throw new Error(res.status);
+          return res.blob();
+        })
+        .then((blob) => URL.createObjectURL(blob))
+        .catch(() => null)
+        .then((objectUrl) => {
+          clipDownloads.delete(url);
+          // Keep failures out of the cache so a later attempt can retry.
+          if (objectUrl) clipBlobs.set(url, objectUrl);
+          return objectUrl;
+        });
+      clipDownloads.set(url, job);
+    }
+    return clipDownloads.get(url);
+  }
+
+  /** Every clip this game can play, in roughly the order it will need them. */
+  function clipsForGame() {
+    const g = state.game;
+    const ids = [];
+    const rounds = g.mode === "onenight" ? [1] : [1, 2, g.untilWin ? 3 : Math.max(1, g.nights)];
+    rounds.forEach((n) =>
+      buildRound(n).forEach((seg) => {
+        ids.push(seg.open, seg.close);
+        if (seg.announce) ids.push("one-minute", "ten-seconds");
+      })
+    );
+    ENDINGS.filter((e) => !e.role || g.counts[e.role]).forEach((e) => ids.push(e.line));
+    return [...new Set(ids.filter(Boolean))];
+  }
+
+  /** Download the game's clips in the background, a few at a time, earliest first. */
+  function preloadClips() {
+    if (!state.game || !useClips() || !state.game.narrate) return;
+    const queue = clipsForGame().map(clipUrl).filter((url) => !clipBlobs.has(url) && !missingClips.has(url));
+    if (!queue.length) return;
+    const worker = async () => {
+      while (queue.length) await downloadClip(queue.shift());
+    };
+    // The opening line gets the connection to itself, then four at a time.
+    downloadClip(queue.shift()).then(() => {
+      for (let i = 0; i < 4; i++) worker();
+    });
+  }
+
+  // A fraction of a second of silence: played from the "Begin" tap so mobile
+  // browsers let the clip player start later clips without another tap.
+  const SILENCE = (() => {
+    const samples = 800;
+    const bytes = new Uint8Array(44 + samples);
+    const view = new DataView(bytes.buffer);
+    const text = (at, str) => [...str].forEach((c, i) => (bytes[at + i] = c.charCodeAt(0)));
+    text(0, "RIFF");
+    view.setUint32(4, 36 + samples, true);
+    text(8, "WAVEfmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, 8000, true);
+    view.setUint32(28, 8000, true);
+    view.setUint16(32, 1, true);
+    view.setUint16(34, 8, true);
+    text(36, "data");
+    view.setUint32(40, samples, true);
+    bytes.fill(128, 44);
+    return "data:audio/wav;base64," + btoa(String.fromCharCode(...bytes));
+  })();
+
+  function primeClipPlayer() {
+    clipPlayer.src = SILENCE;
+    clipPlayer.play().catch(() => {});
+  }
+
   function playClip(id) {
     stopClip();
-    const url = `audio/${lang()}/${id}.mp3`;
+    const url = clipUrl(id);
     if (missingClips.has(url)) return Promise.resolve("failed");
     return new Promise((resolve) => {
       const finish = (result) => {
@@ -481,12 +570,23 @@
       finishClip = finish;
       clipPlayer.onended = () => finish("ended");
       clipPlayer.onerror = () => finish("failed");
-      clipPlayer.src = url;
-      if (!state.paused) resumeClip();
+      const start = (source) => {
+        if (finishClip !== finish) return; // replaced or stopped while downloading
+        clipWaiting = false;
+        clipPlayer.src = source || url;
+        if (!state.paused) resumeClip();
+      };
+      // Use the preloaded copy; if it is still downloading, wait for just that one.
+      if (clipBlobs.has(url)) start(clipBlobs.get(url));
+      else {
+        clipWaiting = true;
+        downloadClip(url).then(start);
+      }
     });
   }
 
   function resumeClip() {
+    if (clipWaiting) return; // start() plays it once the download is in
     const current = finishClip;
     clipPlayer.play().catch((err) => {
       // AbortError means a newer clip replaced this one; anything else is a real failure.
@@ -495,6 +595,7 @@
   }
 
   function stopClip() {
+    clipWaiting = false;
     clipPlayer.pause();
     if (finishClip) finishClip("stopped");
   }
@@ -662,7 +763,7 @@
     $("timer").classList.add("hidden");
   }
 
-  async function countdown(seconds, token, announce) {
+  async function countdown(seconds, token, warnings) {
     let remaining = seconds;
     const spoken = new Set();
     showTimer(remaining, seconds);
@@ -671,7 +772,7 @@
       if (state.paused || token.cancelled) continue;
       remaining = Math.max(0, remaining - 0.25);
       showTimer(remaining, seconds);
-      if (announce) {
+      if (warnings) {
         if (seconds > 90 && remaining <= 60 && !spoken.has(60)) {
           spoken.add(60);
           announce("one-minute");
@@ -1004,6 +1105,10 @@
     $("pause-btn").textContent = T("pause");
     document.querySelector(".controls").classList.remove("hidden");
     $("notes").value = sessionStorage.getItem(NOTES_KEY) || "";
+    if (state.game.narrate && state.game.voiceSource === "clips") {
+      primeClipPlayer();
+      preloadClips();
+    }
     renderGameRoles();
     renderGameLabels();
     showGameView(true);
@@ -1130,6 +1235,7 @@
       const fresh = buildRound(state.night);
       if (fresh.length === state.script.length) state.script = fresh;
     }
+    preloadClips(); // the other language's clips
     renderGameLabels();
     renderGameRoles();
     const seg = state.script[state.index];
